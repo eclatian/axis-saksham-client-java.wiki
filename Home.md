@@ -87,8 +87,8 @@ The first step to start with the SDK is to initialize the client:
                 .key(key)
                 .certFileStream(new FileInputStream(certPath))
                 .certPassPhrase(certPassPhrase)
-                .autoPopulateSubHeader(true)
-                .hideRequestRawJson(true)
+                .autoPopulateSubHeader(true) //Default is true. If you make it false, you will have to populate manually.
+                .hideRequestRawJson(false) //Default is true. Make it false only for debug purpose.
                 .build();
         } catch (FileNotFoundException ex) {
             logger.error("Cert file not found.", ex);
@@ -98,7 +98,9 @@ The first step to start with the SDK is to initialize the client:
 
 ```
 
-As per the Axis Bank documentation, ensure that you populate required information for every request. Not doing that will make the SDK through a validation exception.
+Know that ```corpCode```, ```channelId```, ```clientId```, ```secret``` and ```key``` will be given by Axis Bank. You will also get the certificate file and documentation which would create ```.p12``` file and the ```certPassPhrase```.
+
+Once the initialization is done, you are ready to make the API calls by creating right request objects and using the right service classes. As per the Axis Bank API documentation, ensure that you populate required information for every request. Not doing that will make the SDK through a validation exception.
 
 ### Example 1: Register Beneficiary 
 
@@ -137,6 +139,8 @@ As per the Axis Bank documentation, ensure that you populate required informatio
         BeneficiaryEnquiryResponse actualResponse = service
             .trigger(r);
 ```
+
+Additionally the SDK works for ```transfer-payment``` and ```get-status``` APIs as well. 
 
 ## Exception Handling
 The Axis Saksham Java Client SDK wraps all exceptions in the SakshamClientException class. This ensures that any errors that occur during API calls are caught and handled in a consistent manner. You can catch SakshamClientException to handle any exceptions that may occur during the SDK usage.
