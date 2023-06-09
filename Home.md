@@ -131,10 +131,8 @@ Once the initialization is done, you are ready to make the API calls by creating
         ArrayList<String> beneCode = new ArrayList<>();
         beneCode.add("qwerty");
         r.setBeneCode(beneCode);
-        
-
-        
-        // Call the method under test
+             
+        // Make the service call
         BeneficiaryEnquiryService service = new BeneficiaryEnquiryService();
         BeneficiaryEnquiryResponse actualResponse = service
             .trigger(r);
